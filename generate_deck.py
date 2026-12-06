@@ -715,7 +715,7 @@ def create_presentation():
     p.font.color.rgb = RGBColor(255, 255, 255)
     
     pl = tf_d.add_paragraph()
-    pl.text = "• GitHub Repository: https://github.com/deepakhere0/AI_skin_specialist"
+    pl.text = "• Live Web Application: https://ai-skin-specialist-scxz.onrender.com\n• GitHub Repository: https://github.com/deepakhere0/AI_skin_specialist"
     pl.font.size = Pt(13)
     pl.font.color.rgb = RGBColor(219, 234, 254)
     pl.space_before = Pt(4)

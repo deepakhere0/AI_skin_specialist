@@ -7,7 +7,7 @@
 [![Groq](https://img.shields.io/badge/Groq-Whisper%20%2B%20Qwen-green?style=flat-square)](https://groq.com)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=flat-square)](LICENSE)
 
-**Live Demo:** Coming soon
+**Live Demo:** https://ai-skin-specialist-scxz.onrender.com
 
 ---
 
