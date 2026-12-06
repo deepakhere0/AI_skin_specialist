@@ -32,6 +32,12 @@ You speak your skin concern, upload a photo, and the AI responds with a voice ex
 
 ---
 
+## Architecture
+
+![Architecture Diagram](assets/architecture_diagram.jpg)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
