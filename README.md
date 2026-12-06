@@ -11,6 +11,12 @@
 
 ---
 
+## Demo
+
+![AI Skin Specialist UI](assets/demo_screenshot.png)
+
+---
+
 ## What it does
 
 You speak your skin concern, upload a photo, and the AI responds with a voice explanation — just like talking to a dermatologist.
