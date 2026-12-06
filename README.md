@@ -1,106 +1,129 @@
 # AI Skin Specialist
 
-A voice and image based skin consultation assistant powered by Groq (Whisper + vision LLM) and Deepgram TTS, built with Gradio.
+> An AI-powered skin consultation assistant that listens to your concern, analyzes your skin, and responds like a doctor — all in real time.
 
-**Live demo:** https://ai-skin-specialist-he3a.onrender.com
+[![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python)](https://python.org)
+[![Gradio](https://img.shields.io/badge/Gradio-6.25-orange?style=flat-square)](https://gradio.app)
+[![Groq](https://img.shields.io/badge/Groq-Whisper%20%2B%20Qwen-green?style=flat-square)](https://groq.com)
+[![License](https://img.shields.io/badge/License-MIT-purple?style=flat-square)](LICENSE)
+
+**Live Demo:** https://ai-skin-specialist-he3a.onrender.com
 
 ---
 
 ## What it does
 
-1. **Voice input** — Record or upload a voice clip describing your skin concern.
-2. **Image input** — Upload or webcam-capture a photo of the affected area.
-3. **AI analysis** — Groq Whisper transcribes the voice; a Qwen vision model analyses the image alongside your question.
-4. **Voice response** — Deepgram converts the doctor's text response to spoken audio.
+You speak your skin concern, upload a photo, and the AI responds with a voice explanation — just like talking to a dermatologist.
 
-The app provides general skincare information only. It is not a medical diagnosis tool.
+| Step | What happens |
+|------|-------------|
+| 1. **Speak** | Record or upload a voice clip describing your concern |
+| 2. **Show** | Upload or webcam-capture a photo of the affected area |
+| 3. **Analyze** | Groq Whisper transcribes your voice; Qwen vision model reads image + question |
+| 4. **Respond** | Deepgram converts the AI doctor's reply into spoken audio |
+
+> This app provides general skincare information only. It is **not** a medical diagnosis tool.
 
 ---
 
-## Stack
+## Tech Stack
 
 | Layer | Technology |
-|---|---|
+|-------|-----------|
 | UI | Gradio 6.25 |
-| Speech to text | Groq Whisper (`whisper-large-v3`) |
+| Speech-to-Text | Groq Whisper (`whisper-large-v3`) |
 | Vision LLM | Groq (`qwen/qwen3.8-27b`) |
-| Text to speech | Deepgram Aura 2 (`aura-2-thalia-en`) |
+| Text-to-Speech | Deepgram Aura 2 (`aura-2-thalia-en`) |
 | Runtime | Python 3.11, uv |
-| Hosting | Render (free tier, Singapore) |
+| Hosting | Render (free tier) |
 
 ---
 
-## Local development
+## Project Structure
+
+```
+AI_skin_specialist/
+├── main.py                # Gradio UI + request orchestration
+├── voice_of_the_user.py   # Groq Whisper speech-to-text
+├── brain_of_the_doc.py    # Groq vision LLM
+├── voice_of_the_doctor.py # Deepgram text-to-speech
+├── pyproject.toml         # Dependencies
+└── uv.lock                # Pinned versions
+```
+
+---
+
+## Getting Started
 
 ### Prerequisites
 
 - Python 3.11+
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- A `GROQ_API_KEY` from [console.groq.com](https://console.groq.com)
-- A `DEEPGRAM_API_KEY` from [console.deepgram.com](https://console.deepgram.com)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) package manager
+- `GROQ_API_KEY` from [console.groq.com](https://console.groq.com)
+- `DEEPGRAM_API_KEY` from [console.deepgram.com](https://console.deepgram.com)
 
-### Setup
+### Run Locally
 
 ```bash
 git clone https://github.com/deepakhere0/AI_skin_specialist.git
 cd AI_skin_specialist
-cp .env.example .env   # then fill in your keys
-uv sync --frozen
-uv run --no-sync python main.py
 ```
 
-Create a `.env` file in the project root:
+Create a `.env` file in the root:
 
-```
+```env
 GROQ_API_KEY=your_groq_key_here
 DEEPGRAM_API_KEY=your_deepgram_key_here
 ```
 
-The app starts at http://localhost:7860 by default. Set the `PORT` environment variable to use a different port.
+Install dependencies and run:
 
-### Optional overrides
+```bash
+uv sync --frozen
+uv run --no-sync python main.py
+```
+
+App starts at **http://localhost:7860**
+
+### Optional Environment Variables
 
 | Variable | Default | Description |
-|---|---|---|
-| `GROQ_MODEL` | `qwen/qwen3.8-27b` | Groq vision model ID |
-| `WHISPER_MODEL` | `whisper-large-v3` | Groq Whisper model ID |
+|----------|---------|-------------|
+| `GROQ_MODEL` | `qwen/qwen3.8-27b` | Vision model to use |
+| `WHISPER_MODEL` | `whisper-large-v3` | Speech-to-text model |
 | `PORT` | `7860` | Server port |
 
 ---
 
-## Render deployment
+## Deploy on Render
 
-### Build command
+1. Fork this repo and connect it to [Render](https://render.com)
+2. Set the following in Render dashboard under **Environment**:
+
 ```
+GROQ_API_KEY=...
+DEEPGRAM_API_KEY=...
+PYTHONUNBUFFERED=1
+```
+
+**Build command:**
+```bash
 uv sync --frozen && uv cache prune --ci
 ```
 
-### Start command
-```
+**Start command:**
+```bash
 uv run --no-sync python main.py
 ```
 
-### Required environment variables
-Set these in the Render dashboard under **Environment**:
-- `GROQ_API_KEY`
-- `DEEPGRAM_API_KEY`
-- `PYTHONUNBUFFERED=1`
-
 ---
 
-## Project structure
+## Author
 
-```
-main.py                  # Gradio UI and request orchestration
-voice_of_the_user.py     # Groq Whisper speech-to-text
-brain_of_the_doc.py      # Groq vision LLM
-voice_of_the_doctor.py   # Deepgram text-to-speech
-pyproject.toml           # Dependencies
-uv.lock                  # Pinned dependency versions
-```
+Made by **Deepak Jangir** — [GitHub](https://github.com/deepakhere0)
 
 ---
 
 ## Disclaimer
 
-This tool provides general skincare information for educational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Consult a licensed dermatologist for any skin concerns.
+This tool is for **educational purposes only**. It does not provide medical diagnoses. Always consult a licensed dermatologist for professional advice.
