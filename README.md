@@ -55,12 +55,13 @@ You speak your skin concern, upload a photo, and the AI responds with a voice ex
 
 ```
 AI_skin_specialist/
-├── main.py                # Gradio UI + request orchestration
+├── app.py                 # Main Gradio app (entry point)
 ├── voice_of_the_user.py   # Groq Whisper speech-to-text
 ├── brain_of_the_doc.py    # Groq vision LLM
 ├── voice_of_the_doctor.py # Deepgram text-to-speech
-├── pyproject.toml         # Dependencies
-└── uv.lock                # Pinned versions
+├── requirements.txt       # Python dependencies
+├── .env.example           # Environment variable template
+└── main.py                # FastAPI + Gradio (local/advanced use)
 ```
 
 ---
@@ -109,24 +110,35 @@ App starts at **http://localhost:7860**
 
 ## Deploy on Render
 
-1. Fork this repo and connect it to [Render](https://render.com)
-2. Set the following in Render dashboard under **Environment**:
+This app is live at: **https://ai-skin-specialist-scxz.onrender.com**
 
-```
-GROQ_API_KEY=...
-DEEPGRAM_API_KEY=...
-PYTHONUNBUFFERED=1
-```
+To deploy your own instance:
+
+1. Fork this repo
+2. Go to [Render](https://render.com) → **New Web Service** → connect your fork
+3. Set the following under **Environment**:
+
+| Variable | Value |
+|----------|-------|
+| `GROQ_API_KEY` | your Groq key |
+| `DEEPGRAM_API_KEY` | your Deepgram key |
+| `PYTHONUNBUFFERED` | `1` |
+| `PORT` | `7860` |
 
 **Build command:**
 ```bash
-uv sync --frozen && uv cache prune --ci
+pip install -r requirements.txt
 ```
 
 **Start command:**
 ```bash
-uv run --no-sync python main.py
+python app.py
 ```
+
+**Settings:**
+- Runtime: `Python 3.11`
+- Region: Singapore (or closest to your users)
+- Plan: Free
 
 ---
 
