@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Skin Specialist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#b7c4ff",
+                      "surface-bright": "#f9f9ff",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "tertiary-fixed-dim": "#89ceff",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#dce2f7",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#00628d",
+                      "on-secondary-container": "#54647a",
+                      "on-primary-fixed": "#001551",
+                      "status-success": "#10B981",
+                      "surface": "#f9f9ff",
+                      "outline": "#747686",
+                      "tertiary": "#00496b",
+                      "surface-subtle": "#F9FAFB",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#d3e4fe",
+                      "primary": "#0037b0",
+                      "on-primary-fixed-variant": "#0039b5",
+                      "secondary-container": "#d0e1fb",
+                      "tertiary-fixed": "#c9e6ff",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "inverse-on-surface": "#edf0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#0b1c30",
+                      "surface-container-low": "#f1f3ff",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "on-surface-variant": "#434655",
+                      "on-surface": "#141b2b",
+                      "on-tertiary-container": "#abdaff",
+                      "inverse-primary": "#b7c4ff",
+                      "status-error": "#EF4444",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "background": "#f9f9ff",
+                      "surface-container-highest": "#dce2f7",
+                      "outline-variant": "#c4c5d7",
+                      "inverse-surface": "#293040",
+                      "on-background": "#141b2b",
+                      "surface-tint": "#2151da",
+                      "primary-fixed": "#dce1ff",
+                      "surface-container-high": "#e1e8fd",
+                      "on-tertiary-fixed": "#001e2f",
+                      "primary-container": "#1d4ed8",
+                      "secondary": "#505f76",
+                      "surface-dim": "#d3daef",
+                      "surface-container": "#e9edff",
+                      "border-light": "#E5E7EB",
+                      "on-primary-container": "#cad3ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin": "24px",
+                      "component-padding-x": "16px",
+                      "section-gap": "64px",
+                      "base": "8px",
+                      "component-padding-y": "12px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["IBM Plex Sans"],
+                      "body-sm": ["IBM Plex Sans"],
+                      "headline-lg-mobile": ["IBM Plex Sans"],
+                      "display-lg": ["IBM Plex Sans"],
+                      "headline-md": ["IBM Plex Sans"],
+                      "label-sm": ["IBM Plex Sans"],
+                      "label-md": ["IBM Plex Sans"],
+                      "body-md": ["IBM Plex Sans"],
+                      "body-lg": ["IBM Plex Sans"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      display: inline-block;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .spinner {
+      border: 4px solid rgba(29, 78, 216, 0.2);
+      border-top: 4px solid #1d4ed8;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .image-preview {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+  </style>
+  </head>
+<body class="bg-surface-subtle text-on-surface min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-border-light flex justify-between items-center px-container-margin py-component-padding-y w-full sticky top-0 z-50">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">AI Skin Specialist</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Voice, image, and video based skin consultation assistant</p>
+</div>
+<button aria-label="Profile" class="text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</header>
+<main class="flex-grow flex flex-col max-w-[1440px] mx-auto w-full md:grid md:grid-cols-12 md:gap-gutter px-container-margin md:px-0 py-section-gap">
+<div class="md:col-span-12 flex flex-col gap-section-gap md:px-container-margin">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Patient Input Section -->
+<section class="md:col-span-6 flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<span class="text-primary font-headline-md text-headline-md" data-icon="medical_services" aria-hidden="true">&#9877;</span>
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Patient Input</h2>
+</div>
+<div class="bg-surface border border-border-light rounded-xl p-6 shadow-sm">
+<div class="mb-6">
+<label class="block font-label-md text-label-md text-on-surface mb-3">Describe your skin concern</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg bg-surface-subtle p-8 flex flex-col items-center justify-center text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+<button class="bg-primary-container text-on-primary w-16 h-16 rounded-full flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform mb-4">
+<span class="material-symbols-outlined" data-icon="mic" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<p class="font-body-md text-body-md text-on-surface">Tap to record or upload audio</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<button class="border border-border-light rounded-lg p-4 flex flex-col gap-3 text-left hover:border-primary hover:bg-surface-container-low transition-all items-start relative bg-surface">
+<div class="w-full flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" data-icon="photo_camera">photo_camera</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Required</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Skin Image</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">High-res close-up of the area</p>
+</div>
+</button>
+<button class="border border-border-light rounded-lg p-4 flex flex-col gap-3 text-left hover:border-primary hover:bg-surface-container-low transition-all items-start relative bg-surface">
+<div class="w-full flex justify-between items-start">
+<span class="material-symbols-outlined text-primary" data-icon="videocam">videocam</span>
+<span class="font-label-sm text-label-sm text-outline font-bold uppercase tracking-wider">Optional</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Skin Video</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Short clip showing texture</p>
+</div>
+</button>
+</div>
+<button class="w-full bg-primary-container text-on-primary py-4 rounded-lg font-label-md text-label-md font-bold flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                            Analyze Concern
+                        </button>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex gap-3 items-start border border-primary-fixed-dim">
+<span class="material-symbols-outlined text-primary text-xl flex-shrink-0" data-icon="info">info</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed">For better assessment, include a short video showing the affected area from multiple angles and under good lighting.</p>
+</div>
+</section>
+<!-- Doctor Response Section -->
+<section class="md:col-span-6 flex flex-col gap-6 mt-12 md:mt-0">
+<div class="flex items-center gap-3">
+<span class="text-primary font-headline-md text-headline-md" data-icon="smart_toy" aria-hidden="true">&#129302;</span>
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Doctor Response</h2>
+</div>
+<div class="bg-surface border border-border-light rounded-xl p-8 shadow-sm flex flex-col items-center justify-center text-center min-h-[400px] h-full">
+<div class="w-24 h-24 bg-surface-container-low rounded-full flex items-center justify-center mb-6 text-outline-variant">
+<span class="material-symbols-outlined text-5xl" data-icon="assignment">assignment</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mb-3">Ready for Analysis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Your consultation summary, AI transcript, and medical guidance will appear here after you upload your concern.</p>
+</div>
+<div class="flex items-center justify-center gap-4 pt-4 border-t border-border-light opacity-70">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">HIPAA Compliant Encryption</span>
+</div>
+<div class="w-px h-4 bg-border-light"></div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Privacy Guaranteed</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-border-light flex flex-col gap-4 px-container-margin py-section-gap w-full text-center md:text-left mt-auto">
+<div class="max-w-[1440px] mx-auto w-full flex flex-col md:flex-row justify-between items-center md:items-start gap-6">
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">AI Skin Specialist</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">© 2024 AI Skin Specialist. For informational purposes only. AI guidance is not a medical diagnosis. Consult a licensed dermatologist for urgent or serious symptoms.</p>
+</div>
+<div class="flex gap-6 flex-wrap justify-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors pointer-cursor" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors pointer-cursor" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors pointer-cursor" href="#">Medical Disclaimer</a>
+</div>
+</div>
+</footer>
+
+<script>
+  const API_URL = "https://ai-skin-specialist-he3a.onrender.com";
+  let audioFile = null;
+
+  window.toggleGuidance = function() {
+    const container = document.getElementById('guidance-container');
+    const fade = document.getElementById('guidance-fade');
+    const btn = document.getElementById('guidance-more-btn');
+    if (!container || !fade || !btn) return;
+    
+    if (container.style.maxHeight === '150px') {
+      container.style.maxHeight = 'none';
+      fade.style.display = 'none';
+      btn.textContent = 'show less';
+    } else {
+      container.style.maxHeight = '150px';
+      fade.style.display = 'block';
+      btn.textContent = 'more...';
+    }
+  };
+
+  let audioDataURL = null;
+  let imageFile = null;
+  let videoFile = null;
+  let isRecording = false;
+  let mediaRecorder = null;
+
+  // Modules are deferred — DOM is already ready here.
+  setupEventListeners();
+
+  function setupEventListeners() {
+    // Find audio section - the dashed border container with mic icon
+    const audioSection = document.querySelector('[data-icon="mic"]')?.closest('.group');
+    if (audioSection) {
+      audioSection.addEventListener('click', handleAudioClick);
+      audioSection.style.cursor = 'pointer';
+    }
+
+    // Find image and video buttons in the grid
+    const gridButtons = document.querySelectorAll('.grid.grid-cols-2 button');
+    if (gridButtons.length >= 2) {
+      gridButtons[0].addEventListener('click', handleImageUpload); // Image button
+      gridButtons[1].addEventListener('click', handleVideoUpload); // Video button
+    }
+
+    // Find analyze button
+    const analyzeBtn = document.querySelector('[data-icon="analytics"]')?.closest('button');
+    if (analyzeBtn) {
+      analyzeBtn.addEventListener('click', handleAnalyze);
+    }
+  }
+
+  async function handleAudioClick() {
+    // Try to start recording first
+    if (!isRecording && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const audioChunks = [];
+        
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (event) => {
+          audioChunks.push(event.data);
+        };
+        mediaRecorder.onstop = () => {
+          const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+          audioFile = new File([audioBlob], 'recording.wav', { type: 'audio/wav' });
+          
+          // Create data URL for preview
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            audioDataURL = e.target.result;
+            updateAudioPreview();
+          };
+          reader.readAsDataURL(audioBlob);
+          
+          stream.getTracks().forEach(track => track.stop());
+        };
+        
+        mediaRecorder.start();
+        isRecording = true;
+        
+        const audioSection = document.querySelector('[data-icon="mic"]')?.closest('.group');
+        const pTag = audioSection?.querySelector('p');
+        if (pTag) {
+          pTag.textContent = '● Recording... (click to stop)';
+          pTag.classList.add('text-status-error');
+        }
+        
+        // Auto-stop after 60 seconds
+        setTimeout(() => {
+          if (isRecording && mediaRecorder) {
+            mediaRecorder.stop();
+            isRecording = false;
+          }
+        }, 60000);
+        
+        return;
+      } catch (error) {
+        console.log('Microphone access denied, falling back to file upload:', error);
+      }
+    } else if (isRecording && mediaRecorder) {
+      // Stop recording
+      mediaRecorder.stop();
+      isRecording = false;
+      return;
+    }
+
+    // Fallback: file upload
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'audio/*';
+    input.onchange = (e) => {
+      if (e.target.files?.[0]) {
+        audioFile = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          audioDataURL = event.target.result;
+          updateAudioPreview();
+        };
+        reader.readAsDataURL(audioFile);
+      }
+    };
+    input.click();
+  }
+
+  function updateAudioPreview() {
+    const audioSection = document.querySelector('[data-icon="mic"]')?.closest('.group');
+    const pTag = audioSection?.querySelector('p');
+    
+    if (pTag) {
+      pTag.innerHTML = `
+        <span class="text-primary">✓ Recording saved</span>
+        <div style="margin-top: 8px;">
+          <audio controls style="width: 100%; height: 32px;">
+            <source src="${audioDataURL}" type="audio/wav">
+          </audio>
+        </div>
+      `;
+      pTag.classList.add('text-primary');
+    }
+  }
+
+  function handleImageUpload() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e) => {
+      if (e.target.files?.[0]) {
+        imageFile = e.target.files[0];
+        const gridButtons = document.querySelectorAll('.grid.grid-cols-2 button');
+        
+        if (gridButtons[0]) {
+          // Create preview
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            const imagePreviewHTML = `
+              <div class="w-full">
+                <img src="${event.target.result}" alt="Preview" class="image-preview">
+              </div>
+            `;
+            
+            // Clear and update the button content
+            const h3 = gridButtons[0].querySelector('h3');
+            if (h3) {
+              h3.innerHTML = `<span>✓ ${imageFile.name}</span>`;
+            }
+            
+            // Add preview after the button or in a designated area
+            const previewArea = gridButtons[0].closest('.grid')?.parentElement;
+            let existingPreview = previewArea?.querySelector('.image-preview-container');
+            if (!existingPreview) {
+              existingPreview = document.createElement('div');
+              existingPreview.className = 'image-preview-container mt-4';
+              previewArea?.insertBefore(existingPreview, gridButtons[0].closest('.grid'));
+            }
+            existingPreview.innerHTML = imagePreviewHTML;
+          };
+          reader.readAsDataURL(imageFile);
+          
+          gridButtons[0].classList.add('border-primary', 'bg-primary-fixed-dim');
+        }
+      }
+    };
+    input.click();
+  }
+
+  function handleVideoUpload() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'video/*';
+    input.onchange = (e) => {
+      if (e.target.files?.[0]) {
+        videoFile = e.target.files[0];
+        const gridButtons = document.querySelectorAll('.grid.grid-cols-2 button');
+        if (gridButtons[1]) {
+          const h3 = gridButtons[1].querySelector('h3');
+          if (h3) h3.textContent = `✓ ${videoFile.name}`;
+          gridButtons[1].classList.add('border-primary', 'bg-primary-fixed-dim');
+        }
+      }
+    };
+    input.click();
+  }
+
+  async function handleAnalyze() {
+    if (!imageFile) {
+      alert('Please upload a skin image (required)');
+      return;
+    }
+
+    const analyzeBtn = document.querySelector('[data-icon="analytics"]')?.closest('button');
+    if (!analyzeBtn) return;
+
+    analyzeBtn.disabled = true;
+
+    const responseSection = document.querySelector('[data-icon="assignment"]')?.closest('div')?.parentElement;
+
+    if (responseSection) {
+      responseSection.innerHTML = `
+        <div class="flex flex-col gap-4 items-center justify-center min-h-[400px]">
+          <div class="spinner"></div>
+          <p class="font-body-md text-body-md text-on-surface-variant">Analyzing your concern...</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-4">
+            First request may take ~50 s if the backend is waking up.
+          </p>
+        </div>
+      `;
+    }
+
+    try {
+      const endpoint = `${API_URL}/api/analyze`;
+      const formData = new FormData();
+      if (audioFile) formData.append('audio_input', audioFile);
+      if (imageFile) formData.append('image_input', imageFile);
+      if (videoFile) formData.append('video_input', videoFile);
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || `API error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const transcript = data.transcript || "No transcript";
+      const guidance = data.response || "";
+      const audioUrl = data.audio || null;
+
+      if (responseSection) {
+        responseSection.innerHTML = `
+          <div class="flex flex-col gap-4 w-full">
+            ${transcript ? `
+            <div class="bg-surface-container-low rounded-lg p-4">
+              <h4 class="font-label-md text-label-md font-bold text-on-surface mb-2">📝 AI Transcript</h4>
+              <p class="font-body-sm text-body-sm text-on-surface">${transcript}</p>
+            </div>
+            ` : ''}
+            ${guidance ? `
+            <div class="bg-surface-container-low rounded-lg p-4">
+              <h4 class="font-label-md text-label-md font-bold text-on-surface mb-2">💊 Medical Guidance</h4>
+              <div id="guidance-container" class="relative overflow-hidden transition-all duration-300" style="max-height: 150px;">
+                <p class="font-body-sm text-body-sm text-on-surface" style="white-space: pre-wrap">${guidance}</p>
+                <div id="guidance-fade" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-surface-container-low to-transparent pointer-events-none"></div>
+              </div>
+              <button id="guidance-more-btn" onclick="toggleGuidance()" class="text-primary text-sm font-semibold mt-2 hover:underline">more...</button>
+            </div>
+            ` : ''}
+            ${audioUrl ? `
+            <div class="bg-surface-container-low rounded-lg p-4">
+              <h4 class="font-label-md text-label-md font-bold text-on-surface mb-2">🔊 Doctor's Voice</h4>
+              <audio controls autoplay class="w-full" style="height: 40px;">
+                <source src="${audioUrl}" type="audio/mpeg">
+              </audio>
+            </div>
+            ` : ''}
+            <p class="font-body-sm text-body-sm text-status-success">✓ Analysis complete</p>
+          </div>
+        `;
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      if (responseSection) {
+        responseSection.innerHTML = `
+          <div class="text-center py-8">
+            <p class="font-body-md text-body-md text-status-error mb-2">❌ Connection Error</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">${error.message}</p>
+            <div class="bg-surface-container-low rounded p-4 mb-4">
+              <p class="font-label-sm text-label-sm text-on-surface-variant mb-2">⏳ Status Check:</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant font-mono">${API_URL}</p>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              Your Render backend might be sleeping. Give it a moment to wake up and try again.
+            </p>
+          </div>
+        `;
+      }
+    } finally {
+      analyzeBtn.disabled = false;
+    }
+  }
+</script>
+</body></html>

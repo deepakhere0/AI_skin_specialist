@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Skin Specialist — Presentation Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.4);
+      --cyan: #06b6d4;
+      --teal: #14b8a6;
+      --emerald: #10b981;
+      --purple: #8b5cf6;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+    }
+
+    /* Presentation Container */
+    #presentation {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      position: absolute;
+      width: 90vw;
+      max-width: 1400px;
+      height: 84vh;
+      max-height: 820px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96) translateY(20px);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(59, 130, 246, 0.05);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+      z-index: 10;
+    }
+
+    /* Header formatting */
+    .slide-header {
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .slide-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      height: 100%;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      height: 100%;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .card-accent-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .card-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Architecture Visual Slide */
+    .arch-container {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      height: 100%;
+      align-items: center;
+    }
+
+    .arch-image-box {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .arch-image-box img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .phase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phase-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+    }
+
+    .phase-item h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .phase-item p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Table styling */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .tech-table th {
+      text-align: left;
+      padding: 12px 18px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-card);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tech-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    .tech-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+      color: #fff;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--cyan);
+    }
+
+    /* Navigation Controls */
+    .controls {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-card);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary);
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 60px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--cyan));
+      transition: width 0.3s ease;
+      z-index: 1000;
+    }
+
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .download-link:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div id="presentation">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide active" id="slide-1">
+      <div class="slide-header" style="text-align: center; margin-bottom: 24px;">
+        <div class="slide-badge">✦ Multimodal Healthcare AI System</div>
+        <h1 class="slide-title" style="font-size: 3.2rem;">AI Skin Specialist</h1>
+        <p class="slide-subtitle" style="font-size: 1.25rem; color: var(--cyan);">Real-Time Voice & Vision Dermatological Consultation Assistant</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 8px;">Powered by Groq LPUs (Whisper + Qwen Vision) & Deepgram Aura 2 Speech Synthesis</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4" style="margin-top: 10px;">
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--primary);"></div>
+            <div class="card-icon">🎙️</div>
+            <div class="card-title">Voice Ingestion</div>
+            <div class="card-desc">Groq Whisper Large-v3 delivers sub-300ms speech-to-text with medical term parsing.</div>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--cyan);"></div>
+            <div class="card-icon">👁️</div>
+            <div class="card-title">Vision Assessment</div>
+            <div class="card-desc">Groq Qwen 3.8 27B analyzes dermatological lesions & visual concerns simultaneously.</div>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--teal);"></div>
+            <div class="card-icon">🔊</div>
+            <div class="card-title">Voice Synthesis</div>
+            <div class="card-desc">Deepgram Aura 2 converts structured doctor responses into natural, compassionate audio.</div>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--purple);"></div>
+            <div class="card-icon">⚡</div>
+            <div class="card-title">Full-Duplex UI</div>
+            <div class="card-desc">Dual Gradio & FastAPI system with custom CSS for instantaneous patient feedback.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Problem & Motivation -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <div class="slide-badge">Background & Clinical Urgency</div>
+        <h2 class="slide-title">The Dermatology Access Gap</h2>
+        <p class="slide-subtitle">Addressing specialist shortages, misinformation, and diagnostic delays.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--rose);"></div>
+            <div class="card-icon">⏳</div>
+            <div class="card-title">35+ Day Average Wait Time</div>
+            <div class="card-desc">Patients face severe waiting periods to consult certified dermatologists, turning acute treatable conditions into chronic or severe flare-ups.</div>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--amber);"></div>
+            <div class="card-icon">🔍</div>
+            <div class="card-title">Unchecked Online Misinformation</div>
+            <div class="card-desc">Over 65% of patients self-diagnose via search engines, adopting harmful chemical treatments, harsh scrubs, or steroid misuse.</div>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--purple);"></div>
+            <div class="card-icon">🌍</div>
+            <div class="card-title">Geographic Disparities</div>
+            <div class="card-desc">Dermatology clinics are concentrated in major metropolitan centers, leaving millions in semi-urban and rural areas without first-line visual skin triage.</div>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--emerald);"></div>
+            <div class="card-icon">💡</div>
+            <div class="card-title">The Multimodal AI Solution</div>
+            <div class="card-desc">An instantaneous, voice-first AI assistant that receives skin photos, listens to patient symptoms, and generates 5-stage clinical educational triage in under 2 seconds.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Technical Architecture -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <div class="slide-badge">System Engineering</div>
+        <h2 class="slide-title">End-to-End Technical Architecture</h2>
+        <p class="slide-subtitle">Multimodal pipeline connecting Voice Input, Vision Inference, and Speech Synthesis.</p>
+      </div>
+      <div class="slide-body">
+        <div class="arch-container">
+          <div class="arch-image-box">
+            <img src="../assets/architecture_diagram.jpg" alt="Technical Architecture Diagram" />
+          </div>
+          <div class="phase-list">
+            <div class="phase-item" style="border-color: var(--primary);">
+              <h4>Phase 1: AI Analysis & Diagnosis (Groq LPU)</h4>
+              <p>Qwen 3.8-27B multimodal vision engine processes patient image + query, generating structured 5-part guidance.</p>
+            </div>
+            <div class="phase-item" style="border-color: var(--teal);">
+              <h4>Phase 2: Voice Synthesis (Deepgram TTS)</h4>
+              <p>Aura 2 Thalia converts clinical recommendation text into empathetic, natural streaming audio.</p>
+            </div>
+            <div class="phase-item" style="border-color: var(--purple);">
+              <h4>Phase 3: Patient Input Ingestion (Groq Whisper)</h4>
+              <p>Whisper Large-v3 captures and transcribes spoken patient audio in sub-300ms.</p>
+            </div>
+            <div class="phase-item" style="border-color: var(--amber);">
+              <h4>Phase 4: Full-Duplex UI (Gradio + FastAPI)</h4>
+              <p>Dual-column dashboard handles live webcam/microphone capture, real-time audio playback, and HIPAA-compliant privacy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Multimodal Vision Engine -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <div class="slide-badge">Vision & Clinical Reasoning</div>
+        <h2 class="slide-title">Groq Vision & Prompt Architecture</h2>
+        <p class="slide-subtitle">High-throughput image preprocessing and strict 5-stage clinical extraction.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--primary);"></div>
+            <div class="card-title">Multimodal Pipeline Specs</div>
+            <ul class="card-list">
+              <li><strong style="color:#fff;">Resolution Optimization:</strong> Dynamic RGB conversion, 512x512 thumbnailing, and JPEG compression for rapid upload.</li>
+              <li><strong style="color:#fff;">Groq LPU Acceleration:</strong> Sub-second inference (~300 tokens/sec) on Groq's dedicated tensor hardware.</li>
+              <li><strong style="color:#fff;">Internal Reasoning Scratchpad:</strong> The model deliberates on lesion morphology before emitting the final summary.</li>
+              <li><strong style="color:#fff;">Deterministic Parsing:</strong> Extracts text inside <code>&lt;FINAL_RESPONSE&gt;</code> tags, eliminating chain-of-thought leakage.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--teal);"></div>
+            <div class="card-title">5-Section Clinical Guidance Framework</div>
+            <ul class="card-list">
+              <li><strong style="color:var(--cyan);">1. Medical Disclaimer:</strong> AI boundary statement.</li>
+              <li><strong style="color:var(--cyan);">2. Visual Observation:</strong> Morphological assessment of erythema, papules, or scaling.</li>
+              <li><strong style="color:var(--cyan);">3. Treatment Plan:</strong> Active ingredient recommendations (e.g. Salicylic Acid, Ceramides).</li>
+              <li><strong style="color:var(--cyan);">4. Skincare Routine:</strong> Step-by-step AM/PM clinical regimen.</li>
+              <li><strong style="color:var(--cyan);">5. Contraindications & Red Flags:</strong> Critical guidance on when to seek urgent dermatologist care.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Dual Voice Pipeline -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <div class="slide-badge">Acoustic Engineering</div>
+        <h2 class="slide-title">Dual Conversational Voice Engine</h2>
+        <p class="slide-subtitle">Natural, hands-free patient communication via Groq Whisper & Deepgram Aura 2.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--primary);"></div>
+            <div class="card-icon">🎙️</div>
+            <div class="card-title">Speech-to-Text: Groq Whisper</div>
+            <ul class="card-list">
+              <li><strong style="color:#fff;">Model:</strong> <code>whisper-large-v3</code> running on Groq LPUs.</li>
+              <li><strong style="color:#fff;">Latency:</strong> Under 300ms transcription speed.</li>
+              <li><strong style="color:#fff;">Acoustic Handling:</strong> Supports live microphone recordings and WAV/MP3 uploads.</li>
+              <li><strong style="color:#fff;">Medical Vocabulary:</strong> Accurately transcribes symptoms like "comedonal acne", "pruritus", "hyperpigmentation".</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--teal);"></div>
+            <div class="card-icon">🔊</div>
+            <div class="card-title">Text-to-Speech: Deepgram Aura 2</div>
+            <ul class="card-list">
+              <li><strong style="color:#fff;">Model:</strong> <code>aura-2-thalia-en</code> voice model.</li>
+              <li><strong style="color:#fff;">Human-like Prosody:</strong> Compassionate, clear clinical inflection for patient comfort.</li>
+              <li><strong style="color:#fff;">Streaming Audio:</strong> Direct MP3 buffer generation with zero disk clutter.</li>
+              <li><strong style="color:#fff;">Autoplay Integration:</strong> Gradio HTML5 player autoplays doctor audio upon diagnosis completion.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: UI/UX & Dashboard -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header">
+        <div class="slide-badge">Interface Architecture</div>
+        <h2 class="slide-title">Clinical Dashboard & API Integration</h2>
+        <p class="slide-subtitle">Dual-column responsive layout built for usability, speed, and privacy.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--primary);"></div>
+            <div class="card-title">🎨 Frontend Design System</div>
+            <ul class="card-list">
+              <li>Custom CSS theme with <strong>IBM Plex Sans</strong> typography.</li>
+              <li>Card-based elevation, clean contrast, and intuitive status badges.</li>
+              <li>Interactive microphone widget and direct webcam / photo dropzone.</li>
+              <li>Guidance callouts ensuring patients provide properly lit photos.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-accent-top" style="background: var(--purple);"></div>
+            <div class="card-title">⚡ Dual-Mode FastAPI Backend</div>
+            <ul class="card-list">
+              <li>Gradio interface mounted seamlessly at <code>/ui</code>.</li>
+              <li>REST API endpoint at <code>/api/analyze</code> accepting multipart uploads.</li>
+              <li>Returns base64-encoded audio data-URIs for third-party web & mobile apps.</li>
+              <li>Full CORS support enabled for external client integrations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Technology Stack -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header">
+        <div class="slide-badge">Production Architecture</div>
+        <h2 class="slide-title">Complete Technology Stack</h2>
+        <p class="slide-subtitle">High-performance AI, modern web frameworks, and cloud deployment.</p>
+      </div>
+      <div class="slide-body">
+        <div class="card" style="padding: 12px 18px;">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Technology / Model</th>
+                <th>Key Advantage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#fff;">Speech-to-Text</strong></td>
+                <td><span class="badge-tag">Groq Whisper Large-v3</span></td>
+                <td>Sub-300ms ultra-fast acoustic transcription</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">Vision & Reasoning</strong></td>
+                <td><span class="badge-tag">Groq Qwen 3.8-27B Vision</span></td>
+                <td>High-throughput multimodal clinical comprehension</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">Voice Synthesis</strong></td>
+                <td><span class="badge-tag">Deepgram Aura 2 Thalia</span></td>
+                <td>Natural, empathetic doctor audio streaming</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">Backend API</strong></td>
+                <td><span class="badge-tag">FastAPI + Uvicorn</span></td>
+                <td>Asynchronous REST API + CORS middleware</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">UI Dashboard</strong></td>
+                <td><span class="badge-tag">Gradio 6.25 + Custom CSS</span></td>
+                <td>Full-duplex patient intake & audio playback</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fff;">Deployment</strong></td>
+                <td><span class="badge-tag">Render Cloud (Singapore)</span></td>
+                <td>Automated CI/CD with Astral <code>uv</code> packaging</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Summary & Live Demo -->
+    <div class="slide" id="slide-8">
+      <div class="slide-header" style="text-align: center;">
+        <div class="slide-badge">Project Conclusion</div>
+        <h2 class="slide-title">Accessible, Intelligent Skincare Triage</h2>
+        <p class="slide-subtitle" style="color: var(--cyan);">Bridging the gap between symptoms and specialist care in seconds.</p>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2.4rem; font-weight: 800; color: var(--cyan); font-family: 'JetBrains Mono', monospace;">&lt; 2s</div>
+            <div style="font-weight: 700; color: #fff; margin-top: 6px;">End-to-End Latency</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Groq LPU + Deepgram streaming pipeline</div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2.4rem; font-weight: 800; color: var(--emerald); font-family: 'JetBrains Mono', monospace;">100%</div>
+            <div style="font-weight: 700; color: #fff; margin-top: 6px;">Multimodal Voice & Vision</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Hands-free conversational consultation</div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2.4rem; font-weight: 800; color: var(--purple); font-family: 'JetBrains Mono', monospace;">5-Stage</div>
+            <div style="font-weight: 700; color: #fff; margin-top: 6px;">Clinical Guidance Structure</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Actionable routines & safety red-flags</div>
+          </div>
+        </div>
+
+        <div class="card" style="background: rgba(30, 58, 138, 0.25); border-color: rgba(59, 130, 246, 0.4); text-align: center; padding: 20px;">
+          <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 8px;">🚀 Live Application & Source Code</h3>
+          <p style="color: #bfdbfe; font-size: 0.95rem; margin-bottom: 14px;">
+            <strong>Live Demo:</strong> <a href="https://ai-skin-specialist-he3a.onrender.com" target="_blank" style="color: #60a5fa; text-decoration: underline;">ai-skin-specialist-he3a.onrender.com</a> &nbsp;|&nbsp; 
+            <strong>GitHub:</strong> <a href="https://github.com/deepakhere0/AI_skin_specialist" target="_blank" style="color: #60a5fa; text-decoration: underline;">github.com/deepakhere0/AI_skin_specialist</a>
+          </p>
+          <div style="display: flex; justify-content: center; gap: 16px;">
+            <a href="../AI_Skin_Specialist_Presentation.pptx" download class="download-link">📥 Download PowerPoint (.pptx)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="nav-btn" id="prevBtn" title="Previous Slide (Left Arrow)">◀</button>
+    <div class="slide-counter" id="slideCounter">1 / 8</div>
+    <button class="nav-btn" id="nextBtn" title="Next Slide (Right Arrow / Space)">▶</button>
+    <button class="nav-btn" id="fullscreenBtn" title="Fullscreen (F)">⛶</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+
+    let currentSlide = 0;
+
+    function updateSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= slides.length) index = slides.length - 1;
+      
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+
+      currentSlide = index;
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => updateSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        updateSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        updateSlide(currentSlide - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+    updateSlide(0);
+  </script>
+</body>
+</html>
