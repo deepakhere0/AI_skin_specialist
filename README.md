@@ -6,6 +6,7 @@
 [![Gradio](https://img.shields.io/badge/Gradio-6.25-orange?style=flat-square)](https://gradio.app)
 [![Groq](https://img.shields.io/badge/Groq-Whisper%20%2B%20Qwen-green?style=flat-square)](https://groq.com)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=flat-square)](LICENSE)
+[![Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?style=flat-square&logo=render)](https://ai-skin-specialist-scxz.onrender.com)
 
 **Live Demo:** https://ai-skin-specialist-scxz.onrender.com
 
